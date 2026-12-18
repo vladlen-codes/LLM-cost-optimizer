@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Visual direction: warm off-white canvas, white cards with hairline
+ * borders and large radii, light display type with tight tracking, one orange accent.
+ *
+ * Contrast (WCAG): ink-soft 11.4:1 and muted 5.3:1 on white (4.8:1 on canvas);
+ * accent-strong 4.6:1 under white text (buttons; the brightest orange of this hue
+ * that passes); accent-ink 6.9:1 on white for orange text on light backgrounds.
+ * The bright `accent` is 3.3:1: decoration only (dots, bars, glows), never text.
+ */
+@theme inline {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #f6f3f0;
+  --color-ink: #111111;
+  --color-ink-soft: #3a3a3a;
+  --color-muted: #6b6b70;
+  --color-line: #e7e2dc;
+  --color-line-strong: #cfc8c0;
+
+  --color-accent: #fe4f02;
+  --color-accent-strong: #d34202;
+  --color-accent-ink: #a33200;
+  --color-accent-deep: #a33200;
+  --color-accent-soft: #fff3ee;
+  --color-accent-line: #fbd3c0;
+
+  /* Chart series (validated with the dataviz palette checker): blue = you, orange = Meterline. */
+  --color-series-self: #3b6fe0;
+  --color-series-meterline: #fe4f02;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink;
+  /* Soft warm glow behind the page, like light on paper. */
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(254 79 2 / 0.07), transparent 70%),
+    radial-gradient(50rem 30rem at -10% 30%, rgb(230 222 214 / 0.6), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* One focus style everywhere: a visible orange ring. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
